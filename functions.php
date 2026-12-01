@@ -37,3 +37,6 @@ include( 'configure/plugins.php' );
 if(is_admin()) {
 	include( 'configure/admin.php' );
 }
+
+// Present the FUTIQ screens on the site's existing WordPress pages.
+require get_template_directory() . '/configure/futiq.php';

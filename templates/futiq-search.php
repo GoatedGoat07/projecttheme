@@ -1,0 +1,2 @@
+<div class="fq-controls"><input type="search" aria-label="Search players" placeholder="<?php echo esc_attr($module['placeholder'] ?: 'Search players ...'); ?>" id="fq-search">
+<div id="fq-modes" class="fq-buttons"><?php foreach ( array('Popular','New','Promo') as $filter ) : ?><button type="button" data-mode="<?php echo esc_attr($filter); ?>" aria-pressed="<?php echo 'Popular' === $filter ? 'true' : 'false'; ?>"><?php echo esc_html($filter); ?></button><?php endforeach; ?></div></div>

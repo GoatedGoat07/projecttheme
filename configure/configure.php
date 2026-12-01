@@ -11,6 +11,41 @@ function _custom_theme_register_menu() {
 }
 add_action( 'init', '_custom_theme_register_menu' );
 
+/**
+ * Add page-group classes to main navigation items so active states can
+ * use the same colors as the corresponding Figma sections.
+ */
+function projecttheme_add_main_menu_status_classes( $classes, $item ) {
+    $title = strtolower( trim( wp_strip_all_tags( $item->title ) ) );
+    $url   = strtolower( $item->url );
+
+    if (
+        $title === 'home'
+        || $title === 'tier list'
+        || untrailingslashit( $url ) === untrailingslashit( home_url( '/' ) )
+        || strpos( $url, 'tier-list' ) !== false
+        || strpos( $url, 'tierlist' ) !== false
+        || strpos( $url, 'tier_list' ) !== false
+    ) {
+        $classes[] = 'menu-item-status-blue';
+    }
+
+    if (
+        strpos( $title, 'meta tactics' ) !== false
+        || strpos( $title, 'meta squads' ) !== false
+        || strpos( $title, 'meta teams' ) !== false
+        || strpos( $url, 'meta-tactics' ) !== false
+        || strpos( $url, 'meta-squads' ) !== false
+        || strpos( $url, 'meta-teams' ) !== false
+        || strpos( $url, 'metateams' ) !== false
+    ) {
+        $classes[] = 'menu-item-status-purple';
+    }
+
+    return $classes;
+}
+add_filter( 'nav_menu_css_class', 'projecttheme_add_main_menu_status_classes', 10, 2 );
+
 function custom_setup() {
     // Images
     add_theme_support( 'post-thumbnails' );

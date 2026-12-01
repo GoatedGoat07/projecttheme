@@ -39,3 +39,140 @@
 .projecttheme-image-slider .carousel-item img {
   object-fit: cover;
 }
+
+/*** Title ***/
+
+.title-module {
+  margin: 0 auto;
+  max-width: 56rem;
+  text-align: center;
+}
+
+.title-module__title {
+  color: var(--theme-color-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.title-module__brand-accent {
+  color: var(--theme-color-primary);
+}
+
+.title-module__subtitle {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1rem;
+  margin: 0 auto;
+  max-width: 42rem;
+}
+
+/*** Search Bar ***/
+
+.search-bar {
+  margin: 0 auto;
+  max-width: 30rem;
+}
+
+.search-bar__field {
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0.25rem;
+  display: flex;
+  gap: 0.65rem;
+  height: 2.25rem;
+  padding: 0 0.85rem;
+}
+
+.search-bar__icon {
+  fill: none;
+  flex: 0 0 1.1rem;
+  height: 1.1rem;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-linecap: round;
+  stroke-width: 2;
+  width: 1.1rem;
+}
+
+.search-bar__input {
+  background: transparent;
+  border: 0;
+  color: var(--theme-color-secondary);
+  flex: 1;
+  min-width: 0;
+  outline: 0;
+  padding: 0;
+}
+
+.search-bar__field:focus-within {
+  border-color: var(--theme-color-primary);
+  outline: 2px solid rgba(0, 255, 102, 0.25);
+  outline-offset: 1px;
+}
+
+.search-bar__input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/*** Button Row ***/
+
+.button-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 30rem;
+  width: 100%;
+}
+
+/*
+ * Search Bar and Button Row are separate ACF sections. Remove the default
+ * section padding and add exactly one 16px gap between the two components.
+ */
+.search_bar,
+.button_row {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.search_bar + .button_row {
+  margin-top: 16px;
+}
+
+.button-row__button {
+  align-items: center;
+  background-color: var(--button-row-color);
+  border: 0;
+  border-radius: 0.25rem;
+  color: var(--theme-color-secondary);
+  display: inline-flex;
+  font-family: var(--theme-font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+  flex: 1 1 0;
+  height: 1.5rem;
+  justify-content: center;
+  line-height: 1;
+  min-width: 0;
+  padding: 0 0.65rem;
+  text-decoration: none;
+  transition:
+    filter 0.2s ease-in-out,
+    transform 0.2s ease-in-out;
+}
+
+.button-row__button:hover,
+.button-row__button:focus-visible {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 479.98px) {
+  .button-row {
+    flex-wrap: nowrap;
+  }
+
+  .button-row__button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
